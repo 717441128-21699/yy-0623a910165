@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #e4e4ed;
+  background-color: #0c0c0f;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a32 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #2a2a32;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #32323c;
+}
+
+::selection {
+  background: #ff6a1a40;
+  color: #e4e4ed;
+}
+
+body {
+  min-height: 100vh;
+  background: #0c0c0f;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-garage-card/80 backdrop-blur-md border border-garage-border/50 rounded-xl;
+  }
+
+  .neon-tag-orange {
+    @apply bg-garage-orange-dim text-garage-orange border border-garage-orange/30 px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+
+  .neon-tag-blue {
+    @apply bg-garage-blue-dim text-garage-blue border border-garage-blue/30 px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+
+  .btn-primary {
+    @apply bg-garage-orange text-white font-bold px-6 py-2.5 rounded-lg
+      transition-all duration-200 hover:scale-[1.02] active:scale-[0.98];
+    box-shadow: 0 0 20px #ff6a1a40, 0 0 40px #ff6a1a20;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 25px #ff6a1a60, 0 0 50px #ff6a1a30;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-garage-text border border-garage-border px-4 py-2 rounded-lg
+      hover:bg-garage-hover hover:border-garage-muted transition-all duration-200;
+  }
+
+  .section-title {
+    @apply text-lg font-bold text-garage-text tracking-wide;
+  }
+}
+
+@keyframes radar-pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-radar-pulse {
+  animation: radar-pulse 2s ease-in-out infinite;
+}
